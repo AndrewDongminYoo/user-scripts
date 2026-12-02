@@ -24,13 +24,14 @@ lint:
       commands:
         - name: upgrade
           enabled: true
+          cache_results: false
   disabled:
     - grype
     - svgo
     - taplo
   enabled:
     - actionlint@1.7.12
-    - checkov@3.4.11
+    - checkov@3.4.14
     - git-diff-check
     - markdownlint@0.50.1
     - osv-scanner@2.7.1
