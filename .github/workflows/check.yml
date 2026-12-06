@@ -38,5 +38,18 @@ jobs:
       - name: Test
         run: pnpm -r test
 
+      # pinact upgrade reports new upstream action releases, which is not a CI gate; the pin lint still runs.
+      - name: Disable pinact upgrade in CI
+        run: |
+          cat > .trunk/user.yaml <<'EOF'
+          version: 0.1
+          lint:
+            definitions:
+              - name: pinact
+                commands:
+                  - name: upgrade
+                    enabled: false
+          EOF
+
       - name: Trunk Check
         uses: trunk-io/trunk-action@e1234e67a86010d61ddac8d8ebf4b783e2ffd2fa # v2.0.0
