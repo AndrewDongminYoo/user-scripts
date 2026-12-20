@@ -63,9 +63,9 @@ jobs:
           BASE_DATE=$(date -u +'%Y-%m-%d')
           BASE_TAG="${PACKAGE}-${BASE_DATE}"
 
-          if git tag --list "${BASE_TAG}" | grep -q .; then
+          if [ -n "$(git tag --list "${BASE_TAG}")" ]; then
             COUNTER=1
-            while git tag --list "${BASE_TAG}.${COUNTER}" | grep -q .; do
+            while [ -n "$(git tag --list "${BASE_TAG}.${COUNTER}")" ]; do
               COUNTER=$((COUNTER + 1))
             done
             VERSION="${BASE_DATE}.${COUNTER}"
@@ -95,7 +95,7 @@ jobs:
 
       - name: Create GitHub Release and upload asset
         if: steps.check.outputs.release_needed == 'true'
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           name: "${{ matrix.package }} ${{ steps.version.outputs.version }}"
